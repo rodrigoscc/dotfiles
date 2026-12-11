@@ -83,7 +83,7 @@ local function copy_code_ref(opts)
 		vim.api.nvim_feedkeys(vim.keycode("<esc>"), "n", false)
 	end
 
-	local ref = "@" .. path .. "#L" .. line1
+	local ref = "@" .. path .. "#" .. line1
 	if line1 ~= line2 then
 		ref = ref .. "-" .. line2
 	end
