@@ -86,11 +86,13 @@ vim.keymap.set("n", "<Esc>", function()
 		vim.cmd.NoiceDismiss()
 		vim.cmd([[pclose]])
 		vim.cmd([[redrawstatus]])
+
+		-- Clear multicursors
+		local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+		vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
 	end)
 	return "<Esc>"
 end, { expr = true })
-
-vim.keymap.set("n", "Q", "gq")
 
 vim.keymap.set("n", "<C-k>", "<cmd>execute 'cprev | normal zz'<cr>")
 vim.keymap.set("n", "<C-j>", "<cmd>execute 'cnext | normal zz'<cr>")
