@@ -32,6 +32,10 @@ return {
 					select_on_insert = false,
 				},
 			},
+			todo_states = {
+				unchecked = { marker = "[ ]" },
+				checked = { marker = "[x]" },
+			},
 			keys = {
 				["<CR>"] = {
 					rhs = "<cmd>Checkmate toggle<CR>",
