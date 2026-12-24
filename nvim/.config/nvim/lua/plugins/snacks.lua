@@ -24,7 +24,7 @@ return {
 						local current = picker:current()
 
 						if current and current.commit then
-							vim.cmd.DiffviewOpen(current.commit .. "...HEAD")
+							vim.cmd.CodeDiff(current.commit, "HEAD")
 						end
 					end,
 					diff_parent = function(picker)
@@ -33,8 +33,9 @@ return {
 						local current = picker:current()
 
 						if current and current.commit then
-							vim.cmd.DiffviewOpen(
-								current.commit .. "~" .. ".." .. current.commit
+							vim.cmd.CodeDiff(
+								current.commit .. "~",
+								current.commit
 							)
 						end
 					end,
