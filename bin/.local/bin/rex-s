@@ -1,0 +1,26 @@
+#!/bin/sh
+
+# Rex port of kitty-s. The ssh_pick action (~/.config/rex/plugins/ssh) runs it
+# in a floating pane:
+#
+#   rex-s ORIGIN_BLOCK CLIENT
+#
+# ORIGIN_BLOCK is the pane that was focused when the picker opened; splits go
+# beside it. CLIENT is the Rex app to switch to the ssh session.
+#
+# The Rex work happens in ssh.lua, one `rex do` per step, because every rex
+# process costs ~30ms to start.
+
+SCRIPT="${XDG_CONFIG_HOME:-$HOME/.config}/rex/plugins/ssh/ssh.lua"
+
+tab=$(printf '\t')
+
+# Streamed straight into fzf, so the picker shows up before the list is done.
+result=$(rex do "$SCRIPT" mode=list | fzf --header "SSH: Enter=tab, C-v=vsplit, C-s=hsplit" --header-first --info=inline --no-sort --multi --bind="tab:toggle,ctrl-a:toggle-all" --expect="enter,ctrl-v,ctrl-s" --delimiter="$tab" --with-nth=1,2)
+
+key=$(printf '%s\n' "$result" | head -n 1)
+selection=$(printf '%s\n' "$result" | tail -n +2)
+
+[ -z "$selection" ] && exit 0
+
+exec rex -C "$2" do "$SCRIPT" mode=open key="$key" sel="$selection" origin_block="$1"
